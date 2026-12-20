@@ -1,0 +1,3 @@
+package com.project.back_end.config;
+import com.project.back_end.models.*; import com.project.back_end.repo.*; import org.springframework.boot.CommandLineRunner; import org.springframework.context.annotation.*;
+@Configuration public class DataSeeder { @Bean CommandLineRunner seed(DoctorRepository doctors,PatientRepository patients){return args->{if(doctors.count()==0){doctors.save(new Doctor("Dr. Ahmed Hassan","doctor@clinic.test","Cardiology","01000000001","09:00-15:00")); doctors.save(new Doctor("Dr. Mona Ali","mona@clinic.test","Dermatology","01000000002","12:00-18:00"));} if(patients.count()==0){patients.save(new Patient("Demo Patient","patient@clinic.test","01000000003")); patients.save(new Patient("Nour Samir","nour@clinic.test","01000000004"));}};} }

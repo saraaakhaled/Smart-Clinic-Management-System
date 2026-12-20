@@ -1,0 +1,3 @@
+package com.project.back_end.controllers;
+import org.springframework.jdbc.core.JdbcTemplate; import org.springframework.web.bind.annotation.*; import java.time.LocalDate; import java.util.*;
+@RestController @RequestMapping("/api/admin/reports") @CrossOrigin(origins="*") public class AdminReportController {private final JdbcTemplate jdbc; public AdminReportController(JdbcTemplate j){jdbc=j;} @GetMapping("/daily") public List<Map<String,Object>> daily(@RequestParam Long doctorId,@RequestParam(defaultValue="#{T(java.time.LocalDate).now()}") String date){return jdbc.queryForList("CALL GetDailyAppointmentReportByDoctor(?,?)",doctorId,java.sql.Date.valueOf(LocalDate.parse(date)));}}

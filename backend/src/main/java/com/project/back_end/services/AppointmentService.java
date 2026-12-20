@@ -1,0 +1,3 @@
+package com.project.back_end.services;
+import com.project.back_end.models.Appointment; import com.project.back_end.repo.AppointmentRepository; import org.springframework.stereotype.Service; import java.util.*;
+@Service public class AppointmentService { private final AppointmentRepository repo; public AppointmentService(AppointmentRepository r){repo=r;} public List<Appointment> all(){return repo.findAll();} public Appointment book(Appointment a){return repo.save(a);} public List<Appointment> byPatient(Long id){return repo.findByPatientId(id);} public List<Appointment> byDoctor(Long id){return repo.findByDoctorId(id);} }

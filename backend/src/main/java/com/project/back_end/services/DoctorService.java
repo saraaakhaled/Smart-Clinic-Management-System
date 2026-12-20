@@ -1,0 +1,3 @@
+package com.project.back_end.services;
+import com.project.back_end.models.Doctor; import com.project.back_end.repo.DoctorRepository; import org.springframework.stereotype.Service; import java.util.*;
+@Service public class DoctorService { private final DoctorRepository repo; public DoctorService(DoctorRepository r){repo=r;} public List<Doctor> all(){return repo.findAll();} public Doctor add(Doctor d){return repo.save(d);} public Optional<Doctor> get(Long id){return repo.findById(id);} public List<Doctor> search(String name,String speciality){if(name!=null&&!name.isBlank())return repo.findByNameContainingIgnoreCase(name); if(speciality!=null&&!speciality.isBlank())return repo.findBySpecialityContainingIgnoreCase(speciality); return all();} }

@@ -1,0 +1,31 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: smart_clinic
+      MYSQL_USER: clinic
+      MYSQL_PASSWORD: clinicpass
+    ports: ["3306:3306"]
+    volumes: ["clinic_data:/var/lib/mysql", "./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootpass"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  backend:
+    build: ./backend
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DB_URL: jdbc:mysql://db:3306/smart_clinic?createDatabaseIfNotExist=true
+      DB_USER: clinic
+      DB_PASSWORD: clinicpass
+      JWT_SECRET: change-this-demo-secret-to-at-least-32-characters
+    ports: ["8080:8080"]
+  frontend:
+    build: ./frontend
+    depends_on: [backend]
+    ports: ["5173:5173"]
+volumes:
+  clinic_data:

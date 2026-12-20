@@ -1,0 +1,3 @@
+package com.project.back_end.controllers;
+import com.project.back_end.models.Prescription; import com.project.back_end.repo.PrescriptionRepository; import org.springframework.web.bind.annotation.*; import java.util.*;
+@RestController @RequestMapping("/api/prescriptions") @CrossOrigin(origins="*") public class PrescriptionController { private final PrescriptionRepository repo; public PrescriptionController(PrescriptionRepository r){repo=r;} @GetMapping public List<Prescription> all(){return repo.findAll();} @PostMapping public Prescription create(@RequestBody Prescription p){return repo.save(p);} @GetMapping("/patient/{id}") public List<Prescription> patient(@PathVariable Long id){return repo.findByPatientId(id);} }

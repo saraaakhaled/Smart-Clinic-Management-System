@@ -1,0 +1,3 @@
+package com.project.back_end.controllers;
+import com.project.back_end.services.TokenService; import org.springframework.web.bind.annotation.*; import java.util.*;
+@RestController @RequestMapping("/api/auth") @CrossOrigin(origins="*") public class AuthController { private final TokenService tokens; public AuthController(TokenService t){tokens=t;} @PostMapping("/login") public Map<String,String> login(@RequestBody Map<String,String> body){String email=body.getOrDefault("email",""); String role=email.startsWith("admin")?"ADMIN":email.startsWith("doctor")?"DOCTOR":"PATIENT"; return Map.of("token",tokens.generateToken(email,role),"role",role,"email",email,"message","Demo token issued; connect real account verification before production.");} }
